@@ -1,26 +1,62 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+
+  --color-brand-black: #000000;
+  --color-brand-white: #ffffff;
+  --color-brand-gray: #f8f8f8;
+  --color-brand-dark-gray: #0d0d0d;
+
+  /* Luxury Spacing Scale */
+  --spacing-lux-xs: 0.5rem;
+  --spacing-lux-sm: 1.25rem;
+  --spacing-lux-md: 2.5rem;
+  --spacing-lux-lg: 5rem;
+  --spacing-lux-xl: 10rem;
+  --spacing-lux-2xl: 15rem;
+}
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --foreground: #000000;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+/* Custom Luxury Components */
+.luxury-container {
+  @apply max-w-[1920px] mx-auto px-8 md:px-16 lg:px-24;
+}
+
+.editorial-reveal {
+  @apply opacity-0 translate-y-8 transition-all duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)];
+}
+
+.editorial-reveal.active {
+  @apply opacity-100 translate-y-0;
+}
+
+.luxury-underline {
+  @apply relative inline-block after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-[1px] after:bottom-[-2px] after:left-0 after:bg-current after:origin-bottom-right after:transition-transform after:duration-500 hover:after:scale-x-100 hover:after:origin-bottom-left;
+}
+
+.btn-luxury {
+  @apply relative overflow-hidden px-10 py-4 bg-black text-white text-[10px] uppercase tracking-[0.4em] font-bold transition-all duration-500 hover:bg-white hover:text-black border border-black;
+}
+
+.img-zoom-hover {
+  @apply transition-transform duration-[2000ms] ease-out group-hover:scale-110;
 }
