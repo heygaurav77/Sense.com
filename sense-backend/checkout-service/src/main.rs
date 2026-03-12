@@ -10,6 +10,8 @@ use tower_http::cors::CorsLayer;
 struct CreateOrderRequest {
     customer_email: String,
     items: Vec<OrderItem>,
+    region: String,
+    is_rush: bool,
 }
 
 #[derive(Debug, Deserialize)]
@@ -22,15 +24,22 @@ struct OrderItem {
 struct OrderResponse {
     order_id: String,
     status: String,
+    message: String,
 }
 
 async fn create_order(Json(payload): Json<CreateOrderRequest>) -> Json<OrderResponse> {
-    println!("Received order request from: {}", payload.customer_email);
-    // Logic to save order to DB would go here
+    println!("Received order request for region: {} (Rush: {})", payload.region, payload.is_rush);
+    
+    let message = if payload.is_rush {
+        "SENSE RUSH activated. Syncing with shadowfax/dunzo logistics branch...".to_string()
+    } else {
+        "Standard order received.".to_string()
+    };
     
     Json(OrderResponse {
-        order_id: format!("ORD-{}", uuid::Uuid::new_v4()),
+        order_id: format!("SENSE-ORD-{}", uuid::Uuid::new_v4()),
         status: "pending_payment".to_string(),
+        message,
     })
 }
 
@@ -41,7 +50,7 @@ async fn main() {
         .layer(CorsLayer::permissive());
 
     let addr = SocketAddr::from(([127, 0, 0, 1], 8080));
-    println!("Checkout Service (Rust) listening on {}", addr);
+    println!("SENSE Checkout Service (Rust) listening on {}", addr);
     axum::Server::bind(&addr)
         .serve(app.into_make_service())
         .await
