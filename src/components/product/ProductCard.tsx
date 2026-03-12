@@ -54,7 +54,7 @@ const ProductCard = ({ id, name, price, image, hoverImage, category }: ProductCa
       </div>
 
       <div className="mt-6 flex flex-col items-center">
-        <Link href={`/product/${id}`} className="mt-1 text-xs uppercase tracking-[0.15em] font-medium hover:opacity-50 transition-opacity">
+        <Link href={`/products/${id}`} className="mt-1 text-xs uppercase tracking-[0.15em] font-medium hover:opacity-50 transition-opacity">
           {name}
         </Link>
         <span className="mt-2 text-[11px] text-gray-400 tracking-widest">{category}</span>
